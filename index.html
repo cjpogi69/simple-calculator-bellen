@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#141E30,#243B55);
+    }
+
+    .container{
+      width:360px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    h2{
+      color:#ffffff;
+      margin-bottom:25px;
+      font-size:30px;
+      letter-spacing:1px;
+    }
+
+    input[type="number"]{
+      width:100%;
+      padding:14px;
+      margin:10px 0;
+      border:none;
+      outline:none;
+      border-radius:10px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      font-size:16px;
+      transition:.3s;
+    }
+
+    input[type="number"]::placeholder{
+      color:#dcdcdc;
+    }
+
+    input[type="number"]:focus{
+      background:rgba(255,255,255,0.25);
+      box-shadow:0 0 10px #4facfe;
+    }
+
+    .buttons{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:20px;
+    }
+
+    button{
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(135deg,#00c6ff,#0072ff);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    button:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(0,114,255,.4);
+    }
+
+    #result{
+      margin-top:25px;
+      padding:15px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      font-size:20px;
+      font-weight:bold;
+      min-height:30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Simple Calculator</h2>
+
+  <input type="number" id="num1" placeholder="Enter number 1">
+  <input type="number" id="num2" placeholder="Enter number 2">
+
+  <div class="buttons">
+    <button onclick="add()">Add</button>
+    <button onclick="subtract()">Subtract</button>
+    <button onclick="multiply()">Multiply</button>
+    <button onclick="divide()">Divide</button>
+  </div>
+
+  <h3 id="result"></h3>
+
+</div>
+
+<script>
+function add() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  document.getElementById("result").innerText = "Result: " + (num1 + num2);
+}
+
+function subtract() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  document.getElementById("result").innerText = "Result: " + (num1 - num2);
+}
+
+function multiply() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  document.getElementById("result").innerText = "Result: " + (num1 * num2);
+}
+
+function divide() {
+  var num1 = parseFloat(document.getElementById("num1").value);
+  var num2 = parseFloat(document.getElementById("num2").value);
+  let result = num2 === 0 ? "Cannot divide by zero" : (num1 / num2).toFixed(2);
+  document.getElementById("result").innerText = "Result: " + result;
+}
+</script>
+
+</body>
+</html>
